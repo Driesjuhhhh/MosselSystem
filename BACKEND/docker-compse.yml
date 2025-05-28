@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  mosselsystem-backend:
+    image: driesjuhhhh/mosselsystem-backend:latest
+    container_name: mosselsystem-backend
+    platform: linux/arm64
+    ports:
+      - "8082:8082"
+    restart: unless-stopped

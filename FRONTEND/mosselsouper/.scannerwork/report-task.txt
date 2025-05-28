@@ -1,0 +1,6 @@
+projectKey=2425-REPO-AON01-develop-frontend
+serverUrl=http://136.144.209.114
+serverVersion=9.9.4.87374
+dashboardUrl=http://136.144.209.114/dashboard?id=2425-REPO-AON01-develop-frontend
+ceTaskId=AZbxzmVfMTkV4O-DZHr6
+ceTaskUrl=http://136.144.209.114/api/ce/task?id=AZbxzmVfMTkV4O-DZHr6
