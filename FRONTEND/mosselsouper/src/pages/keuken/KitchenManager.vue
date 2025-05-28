@@ -202,7 +202,6 @@ const selectedDishPrepared = ref(0);      // # plates you mark as ready
 
 onMounted(async () => {
   await kitchenStore.startAutoRefresh();
-  console.log("families:", kitchenStore.families)
 });
 
 function startMusselTimerDialog(familyId) {
