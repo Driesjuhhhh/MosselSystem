@@ -5,6 +5,31 @@
       <v-col cols="12" sm="8" md="4">
         <v-card class="pa-5" color="#fafaf5">
           <v-card-title class="text-center">Login</v-card-title>
+          <v-alert type="info" variant="tonal" class="mb-4">
+            Demo accounts use password <strong>securepassword</strong>.
+          </v-alert>
+          <div class="demo-accounts mb-4">
+            <div class="demo-accounts__title">Demo accounts</div>
+            <v-row>
+              <v-col
+                v-for="account in demoAccounts"
+                :key="account.email"
+                cols="12"
+              >
+                <v-card variant="outlined" class="demo-account-card">
+                  <div class="demo-account-card__header">
+                    <div>
+                      <div class="demo-account-card__role">{{ account.role }}</div>
+                      <div class="demo-account-card__email">{{ account.email }}</div>
+                    </div>
+                    <v-btn color="red" variant="text" @click="fillDemoAccount(account)">
+                      Use
+                    </v-btn>
+                  </div>
+                </v-card>
+              </v-col>
+            </v-row>
+          </div>
           <v-form @submit.prevent="handleLogin">
             <v-text-field
               v-model="email"
@@ -50,6 +75,13 @@ export default {
   data() {
     return {
       showPassword: false,
+      demoAccounts: [
+        { role: "Admin", email: "admin@example.com" },
+        { role: "Zaal", email: "zaal@example.com" },
+        { role: "Keuken", email: "keuken@example.com" },
+        { role: "Kassa", email: "kassa@example.com" },
+        { role: "Keukenverantwoordelijke", email: "keukenverantwoordelijke@example.com" },
+      ],
     };
   },
   computed: {
@@ -74,6 +106,11 @@ export default {
     },
   },
   methods: {
+    fillDemoAccount(account) {
+      this.email = account.email;
+      this.password = "securepassword";
+      this.loginStore.errorMessage = "";
+    },
     togglePasswordVisibility() {
       this.showPassword = !this.showPassword;
     },
@@ -104,5 +141,32 @@ export default {
 
 body, html {
   overflow: hidden;
+}
+
+.demo-accounts__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.demo-account-card {
+  border-color: #e3dfd5;
+}
+
+.demo-account-card__header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.demo-account-card__role {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.demo-account-card__email {
+  color: #5f5f5f;
+  font-size: 0.9rem;
 }
 </style>
