@@ -9,6 +9,8 @@ services:
         - 8081:8081
     container_name: mosselsystem
     image: mosselsystem:local
+    depends_on:
+      - mosselsystem-backend
 
   mosselsystem-backend:
     build:
@@ -16,6 +18,6 @@ services:
       dockerfile: Dockerfile
     image: mosselsystem-backend:local
     container_name: mosselsystem-backend
-    ports:
-      - "8082:8082"
+    expose:
+      - "8082"
     restart: unless-stopped
