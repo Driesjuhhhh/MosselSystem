@@ -2,7 +2,10 @@ version: '3.8'
 
 services:
   mosselsystem-backend:
-    image: driesjuhhhh/mosselsystem-backend:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mosselsystem-backend:local
     container_name: mosselsystem-backend
     platform: linux/arm64
     ports:

@@ -4,13 +4,19 @@ services:
   mosselsystem:
     stdin_open: true
     tty: true
+    build:
+      context: ./FRONTEND/mosselsouper
+      dockerfile: Dockerfile
     ports:
-        - 8081:8080
+        - 8081:8081
     container_name: mosselsystem
-    image: driesjuhhhh/mosselsystem:latest
+    image: mosselsystem:local
 
   mosselsystem-backend:
-    image: driesjuhhhh/mosselsystem-backend:latest
+    build:
+      context: ./BACKEND
+      dockerfile: Dockerfile
+    image: mosselsystem-backend:local
     container_name: mosselsystem-backend
     platform: linux/arm64
     ports:
