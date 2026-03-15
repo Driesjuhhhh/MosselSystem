@@ -4,6 +4,7 @@ import HeaderComponent from "@/components/DefaultHeader.vue";
 import roomAddItemsStore from "@/stores/zaal/RoomAddItemsStore.js";
 import { useRoute } from "vue-router";
 import router from "@/router/index.js";
+import { BASE_URL } from "@/config/apiConfig";
 
 const addItemStore = roomAddItemsStore;
 const dishes = computed(() => addItemStore.getDishes().value);
@@ -46,7 +47,7 @@ async function saveDishes() {
   console.log(payload);
 
   try {
-    const response = await fetch(`http://localhost:8082/zaal/update/${familyId}`, {
+    const response = await fetch(`${BASE_URL}/zaal/update/${familyId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
