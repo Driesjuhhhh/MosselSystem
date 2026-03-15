@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   mosselsystem:
     stdin_open: true
@@ -18,7 +16,6 @@ services:
       dockerfile: Dockerfile
     image: mosselsystem-backend:local
     container_name: mosselsystem-backend
-    platform: linux/arm64
     ports:
       - "8082:8082"
     restart: unless-stopped
